@@ -2,7 +2,14 @@
 
 **Developer building practical, privacy-focused software.**
 
-<sub><a href="#veilvoice">VeilVoice</a> &nbsp;·&nbsp; <a href="#contributions">Contributions</a> &nbsp;·&nbsp; <a href="#stats">Stats</a></sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://tilas01.github.io/tilas01/summary-dark.svg">
+  <img src="https://tilas01.github.io/tilas01/summary-light.svg" width="100%" alt="My GitHub summary and most used languages">
+</picture>
+
+<sub>Refreshed every 30 minutes from public data by a GitHub Action and served from my own GitHub Pages. No third party stats servers.</sub>
+
+<sub><a href="#veilvoice">VeilVoice</a> &nbsp;·&nbsp; <a href="#contributions">Contributions</a></sub>
 
 tilas01 is a pseudonym, and a deliberate one. I see privacy as a right, so I keep my real name out of my work, but that has never stopped me from sharing it. I write code in the open, publish my repositories and contribute back to the projects I rely on, all under this name.
 
@@ -34,14 +41,5 @@ I mostly write Rust, and I've also worked with Python, C and C++. Most of my tim
 
 - **[Ventoy-Reproducible](https://github.com/tilas01/Ventoy-Reproducible)** is my fork of Ventoy that takes on the binaries it ships precompiled. Instead of asking you to trust those blobs, it compiles them from source with GitHub Actions, builds each one twice to show the result is reproducible, and publishes a signed manifest that names every file, including the ones that can't be rebuilt yet. [Read more](https://tilas01.github.io/Ventoy-Reproducible/).
 - **[arch-guides-all](https://github.com/tilas01/arch-guides-all)** is a set of step by step Arch Linux install guides. It covers a plain install, full disk encryption with LUKS, LVM on LUKS and dual booting with Windows under VeraCrypt, with an optional setup for the suckless dwm desktop.
-
-## Stats
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://tilas01.github.io/tilas01/summary-dark.svg">
-  <img src="https://tilas01.github.io/tilas01/summary-light.svg" width="100%" alt="My GitHub summary and most used languages">
-</picture>
-
-<sub>Built daily from public data by a GitHub Action and served from my own GitHub Pages. No third party stats servers.</sub>
 
 <sub>My commits are signed with my GPG key <code>E0DB873637446902811247AD1F67D660E97AC96E</code>. This README is signed too: import <a href="tilas01.asc">my public key</a> and run <code>gpg --verify README.md.asc README.md</code>.</sub>
