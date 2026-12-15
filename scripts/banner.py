@@ -277,7 +277,7 @@ def main():
     langs = read_languages(sys.argv[2])
     out = Path(sys.argv[3])
     out.mkdir(parents=True, exist_ok=True)
-    updated = datetime.date.today().strftime("%d %b %Y").upper()
+    updated = datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC").upper()
     for theme in THEMES:
         (out / f"summary-{theme}.svg").write_text(draw(stats, langs, theme, updated), encoding="utf-8")
     (out / "index.html").write_text(INDEX, encoding="utf-8")

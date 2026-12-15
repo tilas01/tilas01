@@ -1,18 +1,15 @@
 name: Stats
 
-# Builds my GitHub summary banner once a day and publishes it to my own
-# GitHub Pages site. No third party stats server is involved: the cards come
-# from github-readme-stats-action running here, and scripts/banner.py redraws
-# them as one pixel art banner.
+# Builds my GitHub summary banner every 30 minutes and on every push, and
+# publishes it to my own GitHub Pages site. No third party stats server is
+# involved: the cards come from github-readme-stats-action running here, and
+# scripts/banner.py redraws them as one pixel art banner.
 
 on:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/stats.yml
-      - scripts/banner.py
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions: {}
