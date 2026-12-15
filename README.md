@@ -2,12 +2,14 @@
 
 **Developer building practical, privacy-focused software.**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://tilas01.github.io/tilas01/summary-dark.svg">
-  <img src="https://tilas01.github.io/tilas01/summary-light.svg" width="100%" alt="My GitHub summary and most used languages">
-</picture>
+<a href="https://tilas01.github.io/tilas01/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://tilas01.github.io/tilas01/summary-dark.svg">
+    <img src="https://tilas01.github.io/tilas01/summary-light.svg" width="100%" alt="My GitHub summary and most used languages">
+  </picture>
+</a>
 
-<sub>Refreshed every 30 minutes from public data by a GitHub Action and served from my own GitHub Pages. No third party stats servers.</sub>
+<sub>Refreshed every 30 minutes from public data by a GitHub Action and served from <a href="https://tilas01.github.io/tilas01/">my own GitHub Pages site</a>, where the newest build always loads. No third party stats servers.</sub>
 
 <sub><a href="#veilvoice">VeilVoice</a> &nbsp;·&nbsp; <a href="#contributions">Contributions</a></sub>
 

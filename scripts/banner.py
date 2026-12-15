@@ -7,7 +7,9 @@ files and draw them again as a single pixel art banner, so my summary and my
 languages sit side by side in the same style as my VeilVoice icon.
 
 The banner has no background. It is drawn twice, once for GitHub's light theme
-and once for the dark theme, and the README picks the right one.
+and once for the dark theme, and the README picks the right one. A small
+stats.json beside it tells the live page on my GitHub Pages site when it was
+last rebuilt.
 
 Standard library only:
     python3 scripts/banner.py STATS_SVG LANGS_SVG OUT_DIR
@@ -15,6 +17,7 @@ Standard library only:
 
 import datetime
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -251,25 +254,6 @@ def draw(stats, langs, theme, updated):
     return c.svg(title)
 
 
-INDEX = """<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>tilas01</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  body { margin: 2rem auto; max-width: 860px; padding: 0 1rem; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { background: #0d1117; } }
-  img { width: 100%; height: auto; }
-</style>
-<a href="https://github.com/tilas01">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="summary-dark.svg">
-    <img src="summary-light.svg" alt="GitHub summary and most used languages for tilas01">
-  </picture>
-</a>
-"""
-
-
 def main():
     if len(sys.argv) != 4:
         sys.exit(__doc__)
@@ -277,11 +261,18 @@ def main():
     langs = read_languages(sys.argv[2])
     out = Path(sys.argv[3])
     out.mkdir(parents=True, exist_ok=True)
-    updated = datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC").upper()
+    now = datetime.datetime.now(datetime.timezone.utc).replace(second=0, microsecond=0)
+    updated = now.strftime("%d %b %Y %H:%M UTC").upper()
     for theme in THEMES:
         (out / f"summary-{theme}.svg").write_text(draw(stats, langs, theme, updated), encoding="utf-8")
-    (out / "index.html").write_text(INDEX, encoding="utf-8")
-    print(f"wrote summary-dark.svg and summary-light.svg to {out}")
+    # The live page reads this to know when the banner last changed.
+    data = {
+        "updated": now.isoformat().replace("+00:00", "Z"),
+        "stats": {key: stats[key] for key, _ in STATS},
+        "languages": [{"name": n, "percent": p, "colour": c} for n, p, c in langs[:6]],
+    }
+    (out / "stats.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote summary-dark.svg, summary-light.svg and stats.json to {out}")
 
 
 if __name__ == "__main__":

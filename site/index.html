@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>tilas01: live GitHub stats</title>
+<meta name="description" content="My GitHub summary and most used languages, rebuilt every 30 minutes.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1f2328;
+    --muted: #59636e;
+    --line: #d1d9e0;
+    --blue: #2f5fd0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --text: #e6edf3;
+      --muted: #9198a1;
+      --line: #3d444d;
+      --blue: #7aa2f7;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 2rem 1rem;
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  header, footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
+  footer { border-top: 1px solid var(--line); padding-top: 0.75rem; margin-top: 1.5rem; color: var(--muted); }
+  h1 { font-size: 1rem; margin: 0; letter-spacing: 0.05em; }
+  a { color: var(--blue); }
+  img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  #status { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>TILAS01 / LIVE STATS</h1>
+  <span id="status">Rebuilt every 30 minutes</span>
+</header>
+
+<main>
+  <picture>
+    <source id="dark" media="(prefers-color-scheme: dark)" srcset="summary-dark.svg">
+    <img id="light" src="summary-light.svg" width="840" height="354" alt="My GitHub summary and most used languages">
+  </picture>
+</main>
+
+<footer>
+  <span>Built by a GitHub Action from public data. No third party servers.</span>
+  <a href="https://github.com/tilas01">github.com/tilas01</a>
+</footer>
+
+<script>
+  // Fetch stats.json past every cache, then point the banner at the build it
+  // names, so a visit always shows the newest banner. Checks again each minute.
+  (function () {
+    var shown = null;
+    var status = document.getElementById("status");
+
+    function ago(iso) {
+      var mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+      if (mins < 1) return "just now";
+      if (mins < 60) return mins + (mins === 1 ? " minute ago" : " minutes ago");
+      var hours = Math.round(mins / 60);
+      return hours + (hours === 1 ? " hour ago" : " hours ago");
+    }
+
+    function check() {
+      fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (data) {
+          if (data.updated !== shown) {
+            var v = "?v=" + encodeURIComponent(data.updated);
+            document.getElementById("dark").srcset = "summary-dark.svg" + v;
+            document.getElementById("light").src = "summary-light.svg" + v;
+            shown = data.updated;
+          }
+          status.textContent = "Updated " + ago(data.updated);
+        })
+        .catch(function () { status.textContent = "Rebuilt every 30 minutes"; });
+    }
+
+    check();
+    setInterval(check, 60000);
+  })();
+</script>
+</body>
+</html>
